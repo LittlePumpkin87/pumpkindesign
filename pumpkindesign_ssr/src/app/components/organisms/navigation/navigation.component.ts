@@ -1,10 +1,8 @@
 import { Component, inject, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { LinkComponent } from '../../molecules/link/link.component';
 import { HeaderData, NavigationItem } from '../../../interfaces/atom.interface';
-import { filter } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'lpd-navigation',
@@ -16,13 +14,6 @@ export class NavigationComponent {
   items = input<NavigationItem[]>([]);
   logoData = input<{ item: HeaderData } | undefined>();
   private readonly router = inject(Router);
-
-  constructor() {
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      takeUntilDestroyed(),
-    );
-  }
 
   isActive: boolean = false;
   toggleMenu(): void {
