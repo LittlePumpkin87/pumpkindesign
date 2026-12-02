@@ -8,7 +8,8 @@
     "audit:all": "npm audit -omit=dev --prefix pumpkin_api; npm audit --omit=dev --prefix pumpkindesign_ssr; npm audit -omit=dev --prefix strapi_pumpkindesign_ssr",
     "update:all": "npm update --prefix pumpkin_api && npm update --prefix pumpkindesign_ssr && npm update --prefix strapi_pumpkindesign_ssr",
     "outdated:all": "npm outdated --prefix pumpkin_api; npm outdated --prefix pumpkindesign_ssr; npm outdated --prefix strapi_pumpkindesign_ssr",
-    "install-scripts:all": "npm install-scripts ls --prefix pumpkin_api; npm install-scripts ls --prefix pumpkindesign_ssr; npm install-scripts ls --prefix strapi_pumpkindesign_ssr"
+    "install-scripts:all": "npm install-scripts ls --prefix pumpkin_api; npm install-scripts ls --prefix pumpkindesign_ssr; npm install-scripts ls --prefix strapi_pumpkindesign_ssr",
+    "install:all": "npm install --prefix pumpkin_api && npm install --prefix pumpkindesign_ssr && npm install --prefix strapi_pumpkindesign_ssr"
 
   },
   "private": true,
