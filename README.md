@@ -66,7 +66,7 @@ graph LR
 Make sure you have the following installed on your machine:
 
 * [Docker](https://www.docker.com/) & Docker Compose
-* Node.js 24 (for local development; the Docker images use `node:24.22.2-alpine`)
+* Node.js 24 (for local development; the Docker images use `node:24.24.0-alpine`)
 
 ### Installation
 
