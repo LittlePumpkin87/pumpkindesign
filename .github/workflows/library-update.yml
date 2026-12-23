@@ -13,4 +13,4 @@ jobs:
   update:
     uses: LittlePumpkin87/pumpkin-library/.github/workflows/update-check.yml@main
     with:
-      workspace: pumpkindesign_ssr
+      directory: pumpkindesign_ssr
