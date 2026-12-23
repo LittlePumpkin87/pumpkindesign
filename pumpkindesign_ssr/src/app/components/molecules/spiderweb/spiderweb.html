@@ -287,11 +287,7 @@
         d="M449.3 83.9C468 82.5 505.517 109.35 553.222 84.221"
       />
 
-      <path
-        id="path-33"
-        [attr.pathLength]="1"
-        d="M480 77.2C494 72 514.455 98.847 551.166 85.301"
-      />
+      <path id="path-33" [attr.pathLength]="1" d="M480 77.2C494 72 514.455 98.847 551.166 85.301" />
 
       <path
         id="top-second-vertical-4"
@@ -559,7 +555,7 @@
           (keydown.space)="closeInfo()"
         ></lpd-icon>
         <h3>{{ selectedSkill()?.name }}</h3>
-        <div [innerHTML]="selectedSkill()?.description"></div>
+        <div [innerHTML]="$safeNavigationMigration(selectedSkill()?.description)"></div>
       </div>
     </div>
   }

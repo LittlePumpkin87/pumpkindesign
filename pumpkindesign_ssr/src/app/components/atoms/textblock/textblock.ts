@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { TextBlock } from '../../../interfaces/atom.interface';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
   selector: 'lpd-textblock',
   imports: [CommonModule],
   templateUrl: './textblock.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './textblock.scss',
 })
 export class TextblockComponent {

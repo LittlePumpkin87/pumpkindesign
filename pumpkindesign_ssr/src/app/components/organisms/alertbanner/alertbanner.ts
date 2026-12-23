@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { IconComponent } from '../../atoms/icon/icon.component';
 import { AlertItem } from '../../../interfaces/organism.interface';
 import { CommonModule } from '@angular/common';
@@ -8,6 +8,7 @@ import { LinkComponent } from '../../molecules/link/link.component';
   selector: 'lpd-alertbanner',
   imports: [IconComponent, CommonModule, LinkComponent],
   templateUrl: './alertbanner.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './alertbanner.scss',
 })
 export class Alertbanner {

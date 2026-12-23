@@ -1,9 +1,9 @@
 <div class="wrapper">
   <img
     class="image"
-    [ngClass]="item()?.image_position"
-    [src]="item()?.imgSrc"
-    [alt]="item()?.imgAlt"
+    [ngClass]="$safeNavigationMigration(item()?.image_position)"
+    [src]="$safeNavigationMigration(item()?.imgSrc)"
+    [alt]="$safeNavigationMigration(item()?.imgAlt)"
     [attr.width]="item()?.imgWidth"
     [attr.height]="item()?.imgHeight"
   />
@@ -11,7 +11,7 @@
   <div class="content">
     <p class="subline">{{ item()?.subline }}</p>
     <h2>{{ item()?.headline }}</h2>
-    <span [innerHTML]="item()?.text"></span>
+    <span [innerHTML]="$safeNavigationMigration(item()?.text)"></span>
     <div class="cta-wrapper">
       @for (link of item()?.cta; track $index) {
         <lpd-link [item]="link"></lpd-link>

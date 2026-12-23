@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { TimelineItem } from '../../../interfaces/organism.interface';
 
 // Schlichte, einspaltige Lebenslauf-Timeline: alle Inhalte sind ohne
@@ -8,6 +8,7 @@ import { TimelineItem } from '../../../interfaces/organism.interface';
   selector: 'lpd-timeline',
   imports: [],
   templateUrl: './timeline.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./timeline.component.scss'],
 })
 export class TimelineComponent {

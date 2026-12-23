@@ -2,15 +2,21 @@
   @if (logoData()?.item?.logo) {
     <a class="logo" href="/" aria-label="zurück zur Startseite">
       <img
-        [src]="logoData()?.item?.logo"
-        [alt]="logoData()?.item?.logoAlt"
+        [src]="$safeNavigationMigration(logoData()?.item?.logo)"
+        [alt]="$safeNavigationMigration(logoData()?.item?.logoAlt)"
         [attr.width]="logoData()?.item?.logoWidth"
         [attr.height]="logoData()?.item?.logoHeight"
       />
     </a>
   }
   <span id="close"></span>
-  <button  id="HamToggle" (click)="toggleMenu()" onkeydown="toggleMenu()" onkeypress="toggleMenu()" aria-label="Menü öffnen/schließen">
+  <button
+    id="HamToggle"
+    (click)="toggleMenu()"
+    onkeydown="toggleMenu()"
+    onkeypress="toggleMenu()"
+    aria-label="Menü öffnen/schließen"
+  >
     <svg
       class="ham hamRotate ham1"
       viewBox="0 0 100 100"

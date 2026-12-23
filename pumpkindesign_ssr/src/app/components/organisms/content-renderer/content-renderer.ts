@@ -1,4 +1,11 @@
-import { Component, computed, inject, input, afterNextRender } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  input,
+  afterNextRender,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ContentService, PageStructure } from '../../../services/content.service';
 import { DynamicRenderDirective } from '../../../utils/dynamic-render.directive';
 import { Item } from '../../../interfaces/page.interface';
@@ -7,6 +14,7 @@ import { Item } from '../../../interfaces/page.interface';
   selector: 'lpd-content-renderer',
   standalone: true,
   imports: [DynamicRenderDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './content-renderer.html',
 })
 export class ContentRendererComponent {

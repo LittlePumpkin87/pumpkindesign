@@ -1,4 +1,11 @@
-import { Component, afterNextRender, inject, input, signal } from '@angular/core';
+import {
+  Component,
+  afterNextRender,
+  inject,
+  input,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { NavigationComponent } from '../navigation/navigation.component';
 import { PageItem } from '../../../interfaces/page.interface';
 import { NavigationService } from '../../../services/navigation.service';
@@ -9,11 +16,11 @@ import { Footer } from '../footer/footer';
 import { Errorpage } from '../errorpage/errorpage';
 import { FooterService } from '../../../services/footer.service';
 
-
 @Component({
   selector: 'lpd-page',
   imports: [NavigationComponent, ContentRendererComponent, Alertbanner, Footer, Errorpage],
   templateUrl: './page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './page.scss',
 })
 export class Page {

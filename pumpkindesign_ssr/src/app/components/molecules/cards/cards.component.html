@@ -1,14 +1,14 @@
 <div class="card-wrapper">
   @for (card of items(); track $index) {
     @if (card.variant === 'simple') {
-      <a class="card simple" [href]="card.cta?.href">
+      <a class="card simple" [href]="$safeNavigationMigration(card.cta?.href)">
         @if (!card.icon_variant) {
           <img class="card-image" [src]="card.imgSrc" [alt]="card.imgAlt" />
         }
         @if (card.icon_variant) {
           <lpd-icon
-            [iconName]="card.icon?.name"
-            [color]="card.icon?.color"
+            [iconName]="$safeNavigationMigration(card.icon?.name)"
+            [color]="$safeNavigationMigration(card.icon?.color)"
             [iconPrefix]="card.icon?.prefix || 'far'"
           ></lpd-icon>
         }
@@ -17,12 +17,12 @@
       </a>
     }
     @if (card.variant === 'contact') {
-      <a class="card contact" [href]="card.cta?.href">
+      <a class="card contact" [href]="$safeNavigationMigration(card.cta?.href)">
         <h4 class="card-headline">{{ card.headline }}</h4>
         <lpd-icon
           class="card-icon"
-          [iconName]="card.icon?.name"
-          [color]="card.icon?.color"
+          [iconName]="$safeNavigationMigration(card.icon?.name)"
+          [color]="$safeNavigationMigration(card.icon?.color)"
           [iconPrefix]="card.icon?.prefix || 'far'"
         ></lpd-icon>
         {{ card.cta?.label }}
@@ -35,8 +35,8 @@
         }
         @if (card.icon_variant) {
           <lpd-icon
-            [iconName]="card.icon?.name"
-            [color]="card.icon?.color"
+            [iconName]="$safeNavigationMigration(card.icon?.name)"
+            [color]="$safeNavigationMigration(card.icon?.color)"
             [iconPrefix]="card.icon?.prefix || 'far'"
           ></lpd-icon>
         }
@@ -51,9 +51,9 @@
         @if (card.icon_variant) {
           <lpd-icon
             class="card-icon"
-            [iconName]="card.icon?.name"
+            [iconName]="$safeNavigationMigration(card.icon?.name)"
             [iconPrefix]="card.icon?.prefix || 'fas'"
-            [color]="card.icon?.color"
+            [color]="$safeNavigationMigration(card.icon?.color)"
           ></lpd-icon>
         }
         @if (!card.icon_variant) {

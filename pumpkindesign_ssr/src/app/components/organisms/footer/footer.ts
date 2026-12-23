@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { FooterItem } from '../../../interfaces/organism.interface';
 import { LinkComponent } from '../../molecules/link/link.component';
 
@@ -6,6 +6,7 @@ import { LinkComponent } from '../../molecules/link/link.component';
   selector: 'lpd-footer',
   imports: [LinkComponent],
   templateUrl: './footer.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './footer.scss',
 })
 export class Footer {

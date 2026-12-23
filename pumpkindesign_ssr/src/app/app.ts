@@ -1,4 +1,11 @@
-import { Component, effect, inject, signal, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  effect,
+  inject,
+  signal,
+  PLATFORM_ID,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { LoadingStateService } from './services/loading.service';
@@ -7,6 +14,7 @@ import { LoadingStateService } from './services/loading.service';
   selector: 'lpd-root',
   imports: [RouterOutlet, CommonModule],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss',
 })
 export class App {

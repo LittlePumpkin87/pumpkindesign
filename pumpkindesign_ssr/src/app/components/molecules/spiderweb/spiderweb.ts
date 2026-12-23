@@ -1,17 +1,26 @@
-import { Component, input, signal, computed, effect, OnDestroy } from '@angular/core';
+import {
+  Component,
+  input,
+  signal,
+  computed,
+  effect,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Skill } from '../../../interfaces/organism.interface';
 import { PATH_ANCHORS } from './spiderweb.config';
 import { SpiderWebSimulation } from './spiderweb.simulation';
 import { buildGlow } from './spiderweb.glow';
 import { ThreadFrame, GlowSegment, SkillReveal } from '../../../interfaces/spiderweb.interface';
-import { IconComponent } from "../../atoms/icon/icon.component";
+import { IconComponent } from '../../atoms/icon/icon.component';
 
 @Component({
   selector: 'lpd-spider-web',
   templateUrl: './spiderweb.html',
   styleUrl: './spiderweb.scss',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, IconComponent],
 })
 export class SpiderWebComponent implements OnDestroy {

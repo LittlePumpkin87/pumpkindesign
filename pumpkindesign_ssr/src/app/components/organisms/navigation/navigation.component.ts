@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { LinkComponent } from '../../molecules/link/link.component';
@@ -8,6 +8,7 @@ import { HeaderData, NavigationItem } from '../../../interfaces/atom.interface';
   selector: 'lpd-navigation',
   imports: [CommonModule, RouterModule, LinkComponent],
   templateUrl: './navigation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navigation.component.scss',
 })
 export class NavigationComponent {

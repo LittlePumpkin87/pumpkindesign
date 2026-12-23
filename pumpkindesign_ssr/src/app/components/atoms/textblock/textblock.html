@@ -22,5 +22,5 @@
       <h6>{{ item()?.headline }}</h6>
     }
   }
-  <div [innerHTML]="item()?.richtext"></div>
+  <div [innerHTML]="$safeNavigationMigration(item()?.richtext)"></div>
 </div>
