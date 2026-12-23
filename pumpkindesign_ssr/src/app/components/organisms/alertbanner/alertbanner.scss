@@ -1,11 +1,13 @@
-@use '../../../shared/index.scss' as *;
+@use 'shared' as *;
+@use 'shared/animations';
 
 .alertwrapper {
   animation: jello-horizontal 0.9s both;
   position: sticky;
   margin: 0 auto;
   width: 100%;
-  background-color: $accent-green;
+  background-color: var(--color-secondary);
+  color: var(--color-text-on-secondary);
   padding: 1rem;
   border-radius: 2rem;
   z-index: 10;
@@ -25,8 +27,9 @@ button {
 }
 .icon {
   font-size: 2rem;
-  color: $text-white;
+  color: inherit;
 }
+
 .headline {
   margin-bottom: 0.5rem;
 }

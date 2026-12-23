@@ -1,4 +1,22 @@
-@use '../../../shared/index.scss' as *;
+@use 'shared' as *;
+
+@keyframes glow-draw {
+  from {
+    stroke-dashoffset: var(--glow-from, 1);
+  }
+  to {
+    stroke-dashoffset: var(--glow-to, 0);
+  }
+}
+
+@keyframes sub-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 .web-container {
   display: block;
@@ -49,9 +67,9 @@ path {
 
 .glow-line {
   fill: none;
-  stroke: $accent-orange;
+  stroke: var(--color-primary);
   stroke-width: 3px;
-  filter: drop-shadow(0 0 8px $accent-orange);
+  filter: drop-shadow(0 0 8px var(--color-primary));
   stroke-dasharray: 1;
   stroke-dashoffset: var(--glow-from, 1);
   animation: glow-draw var(--glow-dur, 0.35s) linear var(--glow-delay, 0s) both;
@@ -91,7 +109,7 @@ path {
   backdrop-filter: blur(0.4rem);
   transform: translate(6rem, 18rem);
 
-  @include border-elipse($accent-blue);
+  @include border-elipse(var(--color-accent));
   @include tablet {
     display: block;
   }
@@ -131,10 +149,10 @@ path {
 .skill-card {
   width: 100%;
   padding: $spacing-05;
-  background-color: $accent-green;
-  filter: $shadow-subtle;
+  background-color: var(--color-primary);
+  filter: var(--color-shadow)-subtle;
   @include flex(column, flex-start, flex-start);
-  @include border-elipse($accent-orange);
+  @include border-elipse(var(--color-secondary));
   .skill-logo {
     height: 5rem;
     width: auto;

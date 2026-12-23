@@ -1,5 +1,6 @@
+import { CTA } from 'pumpkin-library';
 import { environment } from '../../environments/environment';
-import { CTA, Icon } from '../interfaces/atom.interface';
+import { Icon } from '../interfaces/atom.interface';
 
 const isProd = process.env['NODE_ENV'] === 'production';
 
@@ -125,7 +126,6 @@ const serializeTextNode = (node: any): string => {
 
 const serializeLinkNode = (node: any, children: string): string => {
   let href = node.url || '';
-  const routerlink = node.url || '';
   const isExternal = isExternalUrl(href);
   if (isEmailLink(href) && !href.startsWith('mailto:')) {
     href = `mailto:${href}`;
@@ -135,7 +135,7 @@ const serializeLinkNode = (node: any, children: string): string => {
 
   const target = isExternal ? '_blank' : '_self';
 
-  return `<a class="link link--inline" href="${href}" [attr.routerlink]="${routerlink}" target="${target}" rel="noopener noreferrer">${children}</a>`;
+  return `<a class="link link--inline" href="${href}" target="${target}" rel="noopener noreferrer">${children}</a>`;
 };
 const serializeBlockNode = (node: any): string => {
   const children = node.children ? serializeRichText(node.children) : '';
@@ -184,20 +184,13 @@ export const serializeRichText = (nodes: any[] | object): string => {
 // helper for Link mapping
 
 const resolveLinkTarget = (linktype: string, rawLink: any) => {
-  let result = null;
+  let result: Pick<CTA, 'href' | 'type' | 'fragment'> | null = null;
   switch (linktype) {
     case 'internal':
       if (rawLink?.path) {
         result = {
           href: `${rawLink.path}`,
-          isInternal: true,
-          isExternal: false,
-        };
-      } else {
-        result = {
-          href: undefined,
-          label: 'Invalid link target',
-          linktype: 'disabled',
+          type: 'internal',
         };
       }
       break;
@@ -210,19 +203,15 @@ const resolveLinkTarget = (linktype: string, rawLink: any) => {
         if (isSameHost) {
           const { pathname, search, hash } = new URL(rawLink);
           const fragment = hash.startsWith('#') ? hash.substring(1) : undefined;
-          const icon = getIconData(rawLink);
           result = {
             href: `${pathname}${search}`,
             fragment,
-            isInternal: true,
-            isExternal: false,
-            icon,
+            type: 'internal',
           };
         } else {
           result = {
             href: rawLink,
-            isInternal: false,
-            isExternal: true,
+            type: 'external',
           };
         }
       }
@@ -232,8 +221,7 @@ const resolveLinkTarget = (linktype: string, rawLink: any) => {
       if (typeof rawLink === 'string' && rawLink.trim() !== '') {
         result = {
           href: `tel:${rawLink.replaceAll(/\s/g, '')}`,
-          isInternal: false,
-          isExternal: false,
+          type: 'external',
         };
       }
       break;
@@ -242,8 +230,7 @@ const resolveLinkTarget = (linktype: string, rawLink: any) => {
       if (typeof rawLink === 'string' && rawLink.trim() !== '') {
         result = {
           href: `mailto:${rawLink.trim()}`,
-          isInternal: false,
-          isExternal: false,
+          type: 'external',
         };
       }
       break;
@@ -262,12 +249,8 @@ const deriveLabelFromHref = (href?: string): string | undefined => {
 
 // --- LINK MAPPING ---
 
-const mapSingleLink = (item: any) => {
+const mapSingleLink = (item: any): CTA | undefined => {
   if (!item) return undefined;
-
-  if (item.href !== undefined && item.isExternal !== undefined) {
-    return item;
-  }
 
   const rawLinkType = item.type || item.linkType || item.linktype;
   if (!rawLinkType) return undefined;
@@ -289,7 +272,6 @@ const mapSingleLink = (item: any) => {
   const targetData = resolveLinkTarget(normalizedLinkType, rawLink);
 
   if (!targetData) return undefined;
-  if (!targetData.href && targetData.linktype !== 'disabled') return undefined;
 
   let linkIcon = getIconData(dataNode.icon);
 
@@ -301,25 +283,14 @@ const mapSingleLink = (item: any) => {
     };
   }
 
-  const finalMappedLink = {
-    label:
-      targetData.label ||
-      dataNode.label ||
-      dataNode.linkText ||
-      item.title ||
-      deriveLabelFromHref(targetData.href),
+  return {
+    label: dataNode.label || dataNode.linkText || item.title || deriveLabelFromHref(targetData.href),
     href: targetData.href,
-    isExternal: targetData.isExternal,
-    isInternal: targetData.isInternal,
-    link_style: item.link_style || item.additionalFields?.link_style || 'textlink',
-    button_style: item.button_style,
+    type: targetData.type,
     fragment: targetData.fragment,
-    linktype: targetData.linktype || normalizedLinkType,
     icon: linkIcon,
-    icon_position: dataNode.icon_position || item.additionalFields?.icon_position,
+    iconPosition: dataNode.icon_position || item.additionalFields?.icon_position,
   };
-
-  return finalMappedLink;
 };
 
 export const getLinkData = (item: any) => {

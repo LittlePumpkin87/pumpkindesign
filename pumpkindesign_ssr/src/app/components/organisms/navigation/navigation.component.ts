@@ -1,8 +1,8 @@
 import { Component, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
-import { LinkComponent } from '../../molecules/link/link.component';
-import { HeaderData, NavigationItem } from '../../../interfaces/atom.interface';
+import { CTA, LinkComponent } from 'pumpkin-library';
+import { HeaderData } from '../../../interfaces/atom.interface';
 
 @Component({
   selector: 'lpd-navigation',
@@ -12,7 +12,7 @@ import { HeaderData, NavigationItem } from '../../../interfaces/atom.interface';
   styleUrl: './navigation.component.scss',
 })
 export class NavigationComponent {
-  items = input<NavigationItem[]>([]);
+  items = input<CTA[]>([]);
   logoData = input<{ item: HeaderData } | undefined>();
   private readonly router = inject(Router);
 

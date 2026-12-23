@@ -5,7 +5,7 @@
 }
 
 @if (page()?.alertbanner) {
-  <lpd-alertbanner [item]="$safeNavigationMigration(page()?.alertbanner)"></lpd-alertbanner>
+  <lpd-alertbanner [item]=" (page()?.alertbanner)"></lpd-alertbanner>
 }
 
 <main>
@@ -14,14 +14,14 @@
   }
 
   @if (page()?.main_text) {
-    <div class="main-textblock" [innerHTML]="$safeNavigationMigration(page()?.main_text)"></div>
+    <div class="main-textblock" [innerHTML]=" (page()?.main_text)"></div>
   }
 
   @if (pageService.hasError()) {
     <lpd-errorpage [error]="pageService.errorStatus()"></lpd-errorpage>
   } @else {
     <lpd-content-renderer
-      [content]="$safeNavigationMigration(page()?.content)"
+      [content]=" (page()?.content)"
     ></lpd-content-renderer>
   }
 </main>

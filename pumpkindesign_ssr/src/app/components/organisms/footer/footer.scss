@@ -1,4 +1,4 @@
-@use '../../../shared/index.scss' as *;
+@use 'shared' as *;
 
 .footer {
   width: 100%;
@@ -47,7 +47,7 @@
     font-size: 3rem;
     @include transition(all, 200ms, ease-in);
     &:hover {
-      filter: $shadow-blue;
+      filter: var(--color-shadow);
     }
   }
 }

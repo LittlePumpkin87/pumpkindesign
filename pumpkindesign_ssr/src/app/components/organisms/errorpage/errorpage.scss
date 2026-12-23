@@ -1,4 +1,4 @@
-@use '../../../shared/' as *;
+@use 'shared' as *;
 
 .error {
     @include flex(column, center, flex-start);
@@ -13,10 +13,10 @@
     @include flex(row, space-between, center);
     @include typography-s;
     transform: translateY(0);
-    filter: $shadow-subtle;
-    background-color: $accent-orange;
+    filter: var(--color-shadow)-subtle;
+    background-color: var(--color-secondary);
     padding: 1rem 2rem;
-    @include border-elipse($accent-orange);
+    @include border-elipse(var(--color-secondary));
     @include transition(all, 100ms, linear);
     margin: 5rem auto;
 
@@ -46,7 +46,7 @@
 
 .headline--error {
     animation: text-pop-up-top 200ms both;
-    filter: $shadow-header;
+    filter: var(--color-shadow)-header;
     font-size: 10rem;
     margin: 3rem;
 

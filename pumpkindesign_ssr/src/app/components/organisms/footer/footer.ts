@@ -1,6 +1,6 @@
 import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { FooterItem } from '../../../interfaces/organism.interface';
-import { LinkComponent } from '../../molecules/link/link.component';
+import { LinkComponent } from 'pumpkin-library';
 
 @Component({
   selector: 'lpd-footer',

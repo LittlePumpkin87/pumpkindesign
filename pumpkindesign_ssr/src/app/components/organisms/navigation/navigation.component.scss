@@ -1,4 +1,4 @@
-@use '../../../shared/' as *;
+@use 'shared' as *;
 
 .hamRotate {
   transition: 800ms;
@@ -12,13 +12,13 @@
   transition:
     stroke-dasharray ease 800ms,
     stroke-dashoffset ease 800ms;
-  stroke: $accent-blue;
+  stroke: var(--color-accent);
   stroke-width: 6;
   stroke-linecap: round;
 }
 
 .ham1 {
-  filter: $shadow-subtle;
+  filter: var(--color-shadow)-subtle;
   .top {
     stroke-dasharray: 40 139;
   }
@@ -27,13 +27,13 @@
   }
   &:hover {
     .top {
-      stroke: $background-grey;
+      stroke: var(--color-background-primary);
     }
     .bottom {
-      stroke: $background-grey;
+      stroke: var(--color-background-primary);
     }
     .middle {
-      stroke: $background-grey;
+      stroke: var(--color-background-primary);
     }
   }
 }
@@ -41,24 +41,24 @@
 .ham1.active {
   .top {
     stroke-dashoffset: -98px;
-    stroke: $accent-blue;
+    stroke: var(--color-accent);
   }
   .bottom {
     stroke-dashoffset: -138px;
-    stroke: $accent-blue;
+    stroke: var(--color-accent);
   }
   .middle {
-    stroke: $accent-blue;
+    stroke: var(--color-accent);
   }
   &:hover {
     .top {
-      stroke: $background-grey;
+      stroke: var(--color-background-primary);
     }
     .bottom {
-      stroke: $background-grey;
+      stroke: var(--color-background-primary);
     }
     .middle {
-      stroke: $background-grey;
+      stroke: var(--color-background-primary);
     }
   }
 }
@@ -88,11 +88,11 @@
   pointer-events: none;
   margin-top: $spacing-05;
   padding: 2rem;
-  background-color: $background-grey-transparent;
+  background-color: var(--color-background-primary)-transparent;
   min-height: 8rem;
   width: 90vw;
   @include transition;
-  @include border-open($accent-orange);
+  @include border-open(var(--color-secondary));
   @include flex(column, flex-start, center);
   @include mobile-medium {
     @include grid(1fr 1fr 1fr, auto, 1rem, stretch, baseline);
@@ -113,10 +113,10 @@
       width: 100%;
       @include flex(row, space-between, center);
       @include transition(all, 400ms);
-      @include border-open($accent-green);
+      @include border-open(var(--color-primary));
       &:hover {
-        filter: $shadow-blue;
-        @include border-open($accent-blue);
+        filter: var(--color-shadow)-blue;
+        @include border-open(var(--color-accent));
       }
     }
     @include mobile-medium {
@@ -131,7 +131,7 @@
   position: fixed;
   top: 0;
   z-index: 999;
-  background-color: $accent-orange;
+  background-color: var(--color-primary);
   border-radius: $border-bottom;
   height: 4rem;
   width: 100%;
@@ -141,4 +141,8 @@
 
 .logo {
   height: 75%;
+  img {
+    height: 100%;
+    width: 100%;
+  }
 }

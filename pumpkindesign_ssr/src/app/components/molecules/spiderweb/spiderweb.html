@@ -543,7 +543,7 @@
   @if (selectedSkill()) {
     <div class="info-box">
       <div class="inner-content">
-        <lpd-icon
+        <pumpkin-lib-icon
           class="close-icon"
           [iconName]="'xmark'"
           [iconPrefix]="'fas'"
@@ -553,9 +553,9 @@
           (click)="closeInfo()"
           (keydown.enter)="closeInfo()"
           (keydown.space)="closeInfo()"
-        ></lpd-icon>
+        ></pumpkin-lib-icon>
         <h3>{{ selectedSkill()?.name }}</h3>
-        <div [innerHTML]="$safeNavigationMigration(selectedSkill()?.description)"></div>
+        <div [innerHTML]="selectedSkill()?.description"></div>
       </div>
     </div>
   }

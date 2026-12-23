@@ -1,9 +1,9 @@
-import { CTA, Icon } from './atom.interface';
+import { CTA } from 'pumpkin-library';
+import { Icon } from './atom.interface';
 
 export interface TextImageItem {
   imgSrc?: string;
   imgAlt?: string;
-  /** Intrinsic pixel size, rendered as width/height so the browser can reserve space. */
   imgWidth?: number;
   imgHeight?: number;
   cta: CTA[];

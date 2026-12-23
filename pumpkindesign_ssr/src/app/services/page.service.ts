@@ -75,12 +75,13 @@ export class PageService {
     return this.http.get<PageResponse>(`${this.API_URL}/page-by-path?path=${queryPath}`).pipe(
       map((response) => {
         const page = response?.data;
-        if (page) {
-          if (page.content) this.contentService.preparePageStructure(page.content);
-          if (page.main_text) page.main_text = serializeRichText(page.main_text);
-          if (page.alertbanner) page.alertbanner = mapAlertData(page.alertbanner)?.item;
-        }
-        return page;
+        if (!page) return page;
+        if (page.content) this.contentService.preparePageStructure(page.content);
+        return {
+          ...page,
+          main_text: page.main_text ? serializeRichText(page.main_text) : page.main_text,
+          alertbanner: page.alertbanner ? mapAlertData(page.alertbanner)?.item : page.alertbanner,
+        };
       }),
       tap((mapped) => {
         this.seoService.updateSeoTags(mapped);

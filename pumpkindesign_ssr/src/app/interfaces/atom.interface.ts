@@ -1,27 +1,3 @@
-export interface CTA {
-  label?: string;
-  href?: string;
-  target?: '_self' | '_blank';
-  fragment?: string;
-  isExternal?: boolean;
-  isInternal?: boolean;
-  icon?: Icon;
-  icon_position?: 'left' | 'right';
-  link_style?: 'button' | 'icon' | 'text';
-  button_style?: 'primary' | 'secondary';
-  linktype?: string;
-}
-
-export interface NavigationItem {
-  showInMenu: boolean;
-  type: 'INTERNAL' | 'EXTERNAL' | 'WRAPPER';
-  label: string;
-  href?: string;
-  documentId?: string | null;
-  locale?: string;
-  items: NavigationItem[] | undefined;
-}
-
 export interface HeaderData {
   logo: string | undefined;
   logoAlt: string;

@@ -1,10 +1,10 @@
 import { Type } from '@angular/core';
 import { TextblockComponent } from '../components/atoms/textblock/textblock';
-import { CardsComponent } from '../components/molecules/cards/cards.component';
 import { TextImage } from '../components/organisms/text-image/text-image';
 import { Alertbanner } from '../components/organisms/alertbanner/alertbanner';
 import { SpiderWebComponent } from '../components/molecules/spiderweb/spiderweb';
 import { TimelineComponent } from '../components/organisms/timeline/timeline.component';
+import { CardsComponent } from 'pumpkin-library';
 
 interface ComponentConfig {
   tagName: string;
@@ -19,7 +19,7 @@ export const COMPONENT_REGISTRY: Record<string, ComponentConfig> = {
     component: TextblockComponent,
   },
   'molecules.card-list': {
-    tagName: 'lpd-cards',
+    tagName: 'pumpkin-lib-cards',
     component: CardsComponent,
   },
   'organisms.image-text': {

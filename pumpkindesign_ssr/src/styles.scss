@@ -1,17 +1,99 @@
-@use './app/shared/index.scss' as *;
-@use './app/shared/fonts';
-@use './app/shared/fontawesome';
+@use 'shared' as *;
+@use 'shared/_base';
+
+:root {
+  /* Background Colors */
+  --color-background-primary: #293233;
+  --color-background-primary-transparent: #293233ef;
+  --color-background-secondary: #524034;
+  --color-background-accent: #3b777c;
+  --color-overlay: #00000080;
+
+  /* Text Colors */
+  --color-text-on-background-secondary: #ffffff;
+  --color-text-on-background-accent: #ffffff;
+  --color-text-on-primary: #1a1a1a;
+  --color-text-on-secondary: #fff;
+  --color-text-on-accent: #1a1a1a;
+  --color-text-primary: #ffffff;
+  --color-text-muted: #ececec;
+
+  /* Corporate Base Colors */
+  --color-primary: #ff7800;
+  --color-secondary: #567333;
+  --color-accent: #1dc2d1;
+  --color-surface: #567333;
+
+  /* Border and Shadows */
+  --color-border: #4a5556;
+  --color-border-strong: #949494;
+  --color-focus: #ffffff;
+  --color-shadow: #1c110a;
+
+  /* Status Colors */
+  --color-error: #c62828;
+  --color-text-on-error: #ffffff;
+  --color-success: #2e7d32;
+  --color-text-on-success: #ffffff;
+  --color-warning: #8a5300;
+  --color-text-on-warning: #ffffff;
+  --color-info: #0b5fa5;
+  --color-text-on-info: #ffffff;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Signika Negative Regular';
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local('Signika Negative Regular'),
+    url('../src/app/shared/fonts/SignikaNegative-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Signika Negative Light';
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local('Signika Negative Light'),
+    url('../src/app/shared/fonts/SignikaNegative-Light.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Signika Negative SemiBold';
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local('Signika Negative SemiBold'),
+    url('../src/app/shared/fonts/SignikaNegative-SemiBold.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Signika Negative Bold';
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local('Signika Negative Bold'),
+    url('../src/app/shared/fonts/SignikaNegative-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Berkshire Swash';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../src/app/shared/fonts/berkshireswash-regular.woff') format('woff');
+}
 
 body,
 html {
   font-family: 'Signika Negative', sans-serif;
-  background-color: $background-grey;
-  color: $text-white;
-  padding: 0;
-  margin: 0;
-  overflow-x: clip;
-  text-size-adjust: 100%;
-  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-background-primary);
+  color: var(--color-text-primary);
 }
 
 main {
@@ -37,66 +119,18 @@ main {
   }
 }
 
-// resets
-
-::-webkit-scrollbar {
-  display: none;
-  height: 0;
-  width: 0;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-a {
-  color: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  text-decoration: none;
-  &:visited {
-    color: inherit;
-  }
-  &.link--inline {
-    text-decoration: underline;
-    color: $accent-blue;
-    &:hover {
-      filter: $shadow-blue;
-    }
-  }
-}
-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: inherit;
-  font-weight: inherit;
-}
-
-ul,
-ol {
-  list-style: none;
-  margin: 0;
-  position: relative;
-}
-
 .list-checkmark {
   li {
     position: relative;
     margin-bottom: 0.25rem;
+    margin-left: 2rem;
     &::before {
-      font-family: 'Font Awesome 7 Solid';
+      font-family: 'Font Awesome 7 Free';
       content: '\f4d8';
       font-weight: 900;
       position: absolute;
       top: 0.1rem;
-      color: $accent-green;
+      color: var(--color-primary);
       left: -2rem;
       background-repeat: no-repeat;
     }
@@ -115,7 +149,7 @@ h1 {
 h2,
 h3 {
   font-family: 'Signika Negative SemiBold', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  filter: $shadow-green;
+  filter: var(--color-shadow)-green;
 }
 
 h2 {
@@ -149,7 +183,7 @@ li {
 }
 
 .subline {
-  filter: $shadow-orange;
+  filter: var(--color-shadow)-orange;
   font-size: $fontsize-s;
   letter-spacing: 0.1rem;
   font-family: 'Signika Negative Light', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -158,7 +192,7 @@ li {
 .logo-loader-overlay {
   position: fixed;
   inset: 0;
-  background-color: $background-grey;
+  background-color: var(--color-background-primary);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -174,7 +208,7 @@ li {
 .logo-loader-inline {
   position: fixed;
   inset: 0;
-  background-color: $background-grey;
+  background-color: var(--color-background-primary);
   display: flex;
   justify-content: center;
   align-items: center;

@@ -1,5 +1,5 @@
 import { Component, input, ChangeDetectionStrategy } from '@angular/core';
-import { IconComponent } from '../../atoms/icon/icon.component';
+import { IconComponent } from 'pumpkin-library';
 @Component({
   selector: 'lpd-errorpage',
   imports: [IconComponent],

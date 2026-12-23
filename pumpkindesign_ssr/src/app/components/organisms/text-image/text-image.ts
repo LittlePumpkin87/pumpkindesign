@@ -1,7 +1,7 @@
 import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { TextImageItem } from '../../../interfaces/organism.interface';
-import { LinkComponent } from '../../molecules/link/link.component';
 import { CommonModule } from '@angular/common';
+import { LinkComponent } from 'pumpkin-library';
 
 @Component({
   selector: 'lpd-text-image',

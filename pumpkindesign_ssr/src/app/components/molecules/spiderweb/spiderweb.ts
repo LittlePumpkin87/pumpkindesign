@@ -13,7 +13,8 @@ import { PATH_ANCHORS } from './spiderweb.config';
 import { SpiderWebSimulation } from './spiderweb.simulation';
 import { buildGlow } from './spiderweb.glow';
 import { ThreadFrame, GlowSegment, SkillReveal } from '../../../interfaces/spiderweb.interface';
-import { IconComponent } from '../../atoms/icon/icon.component';
+import { IconComponent } from 'pumpkin-library';
+
 
 @Component({
   selector: 'lpd-spider-web',

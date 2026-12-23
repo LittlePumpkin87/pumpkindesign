@@ -1,21 +1,23 @@
 <div class="alertwrapper" [ngClass]="isVisible ? '' : 'hidden'">
-  <lpd-icon
+  <pumpkin-lib-icon
     class="icon"
-    [iconName]="$safeNavigationMigration(item()?.icon?.name)"
+    [iconName]="item()?.icon?.name"
     [iconPrefix]="item()?.icon?.prefix || 'fas'"
     [color]="item()?.icon?.color || '#FFF'"
-  ></lpd-icon>
+  ></pumpkin-lib-icon>
   <div class="text">
     <h4 class="headline">{{ item()?.headline }}</h4>
-    <div [innerHTML]="$safeNavigationMigration(item()?.description)"></div>
-    <lpd-link [item]="$safeNavigationMigration(item()?.cta)"></lpd-link>
+    <div [innerHTML]="item()?.description"></div>
+    @if (item()?.cta; as cta) {
+      <pumpkin-lib-link [item]="cta"></pumpkin-lib-link>
+    }
   </div>
   <button aria-label="Alertbanner schließen" (click)="close()">
-    <lpd-icon
+    <pumpkin-lib-icon
       class="icon"
       [iconName]="'xmark'"
       [iconPrefix]="'fas'"
       [color]="item()?.icon?.color || '#FFF'"
-    ></lpd-icon>
+    ></pumpkin-lib-icon>
   </button>
 </div>

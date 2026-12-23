@@ -2,13 +2,13 @@
   <div class="footer">
     <div class="column right">
       @for (link of data.leftColumn; track $index) {
-        <lpd-link [item]="link"></lpd-link>
+        <pumpkin-lib-link [item]="link"></pumpkin-lib-link>
       }
     </div>
 
     <div class="social-link">
       @for (socialLink of data.socialCta; track $index) {
-        <lpd-link [item]="socialLink"></lpd-link>
+        <pumpkin-lib-link [variant]="'icon'" [item]="socialLink"></pumpkin-lib-link>
       }
     </div>
 
@@ -24,7 +24,7 @@
 
     <div class="column left">
       @for (link of data.rightColumn; track $index) {
-        <lpd-link [item]="link"></lpd-link>
+        <pumpkin-lib-link [item]="link"></pumpkin-lib-link>
       }
     </div>
 

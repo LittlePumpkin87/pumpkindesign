@@ -21,19 +21,6 @@ export interface Item {
   items?: Item[];
 }
 
-export interface NavigationItem {
-  id: number;
-  documentId: string;
-  title: string;
-  menuAttached: boolean;
-  _path: string;
-  type: 'WRAPPER' | 'INTERNAL' | 'EXTERNAL';
-  slug: string;
-  related: NavigationItem;
-  label: string;
-  items: NavigationItem[];
-}
-
 export interface PageResponse {
   data: PageItem;
   meta: Record<string, unknown>;

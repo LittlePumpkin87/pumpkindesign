@@ -1,8 +1,7 @@
 import { Component, input, ChangeDetectionStrategy } from '@angular/core';
-import { IconComponent } from '../../atoms/icon/icon.component';
 import { AlertItem } from '../../../interfaces/organism.interface';
 import { CommonModule } from '@angular/common';
-import { LinkComponent } from '../../molecules/link/link.component';
+import { IconComponent, LinkComponent } from 'pumpkin-library';
 
 @Component({
   selector: 'lpd-alertbanner',

@@ -1,7 +1,8 @@
-import { HeaderData, NavigationItem } from '../interfaces/atom.interface';
+import { CTA } from 'pumpkin-library';
+import { HeaderData } from '../interfaces/atom.interface';
 import { getImageDimensions, getImageUrl } from '../utils/content-helper';
 
-export function mapStrapiNavigation(rawData: any[]): NavigationItem[] {
+export function mapStrapiNavigation(rawData: any[]): CTA[] {
   if (!rawData || !Array.isArray(rawData)) return [];
 
   return rawData.map((rawItem) => {
@@ -13,24 +14,12 @@ export function mapStrapiNavigation(rawData: any[]): NavigationItem[] {
       };
     }
 
-    const item: NavigationItem = {
-      icon: navIcon,
-      icon_position: 'right',
+    const item: CTA = {
       label: rawItem.title,
       href: rawItem.path,
-      isInternal: rawItem.type === 'INTERNAL',
-      isExternal: rawItem.type === 'EXTERNAL',
-      isWrapper: rawItem.type === 'WRAPPER',
-      type: rawItem.type,
-      showInMenu: rawItem.menuAttached,
-      locale: rawItem.locale,
-      documentId: rawItem.related?.documentId || null,
-      ...(rawItem.related?.locale && { locale: rawItem.related.locale }),
+      type: rawItem.type === 'INTERNAL' ? 'internal' : 'external',
+      icon: navIcon,
     };
-
-    if (rawItem.items && Array.isArray(rawItem.items) && rawItem.items.length > 0) {
-      item.items = mapStrapiNavigation(rawItem.items);
-    }
 
     return item;
   });

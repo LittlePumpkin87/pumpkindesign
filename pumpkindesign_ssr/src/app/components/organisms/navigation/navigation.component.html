@@ -2,8 +2,8 @@
   @if (logoData()?.item?.logo) {
     <a class="logo" href="/" aria-label="zurück zur Startseite">
       <img
-        [src]="$safeNavigationMigration(logoData()?.item?.logo)"
-        [alt]="$safeNavigationMigration(logoData()?.item?.logoAlt)"
+        [src]="logoData()?.item?.logo"
+        [alt]="logoData()?.item?.logoAlt"
         [attr.width]="logoData()?.item?.logoWidth"
         [attr.height]="logoData()?.item?.logoHeight"
       />
@@ -37,13 +37,14 @@
   <ul class="HamburgerLink" [ngClass]="{ active: isActive }">
     @for (link of items(); track $index) {
       <li>
-        <lpd-link
+        <pumpkin-lib-link
+          [variant]="'button-primary'"
           [item]="link"
           class="link-item"
           (click)="toggleMenu()"
           onkeydown="toggleMenu()"
           onkeypress="toggleMenu()"
-        ></lpd-link>
+        ></pumpkin-lib-link>
       </li>
     }
   </ul>

@@ -1,7 +1,7 @@
-@use '../../../shared/index.scss' as *;
+@use 'shared' as *;
 
 .headline {
-  filter: $shadow-green;
+  filter: var(--color-shadow)-green;
   margin: 7rem 2rem 0rem 2rem;
   z-index: 10;
   position: relative;
@@ -25,7 +25,8 @@
 }
 footer {
   position: relative;
-  background-color: $accent-orange;
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
   padding: 3rem 0 2rem 0;
-  @include border-top($accent-orange);
+  @include border-top(var(--color-primary));
 }
