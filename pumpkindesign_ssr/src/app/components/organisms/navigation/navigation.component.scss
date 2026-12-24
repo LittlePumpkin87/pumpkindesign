@@ -12,13 +12,12 @@
   transition:
     stroke-dasharray ease 800ms,
     stroke-dashoffset ease 800ms;
-  stroke: var(--color-accent);
+  stroke: var(--color-background-primary);
   stroke-width: 6;
   stroke-linecap: round;
 }
 
 .ham1 {
-  filter: var(--color-shadow)-subtle;
   .top {
     stroke-dasharray: 40 139;
   }
@@ -27,13 +26,13 @@
   }
   &:hover {
     .top {
-      stroke: var(--color-background-primary);
+      stroke: var(--color-accent);
     }
     .bottom {
-      stroke: var(--color-background-primary);
+      stroke: var(--color-accent);
     }
     .middle {
-      stroke: var(--color-background-primary);
+      stroke: var(--color-accent);
     }
   }
 }
@@ -88,7 +87,7 @@
   pointer-events: none;
   margin-top: $spacing-05;
   padding: 2rem;
-  background-color: var(--color-background-primary)-transparent;
+  background-color: var(--color-background-primary-transparent);
   min-height: 8rem;
   width: 90vw;
   @include transition;
@@ -103,27 +102,6 @@
     transform: translateX(0%);
     pointer-events: auto;
     z-index: 999;
-  }
-  .link-item {
-    width: 100%;
-    ::ng-deep .link {
-      margin: $spacing-03;
-      padding: $spacing-03;
-      gap: 1rem;
-      width: 100%;
-      @include flex(row, space-between, center);
-      @include transition(all, 400ms);
-      @include border-open(var(--color-primary));
-      &:hover {
-        filter: var(--color-shadow)-blue;
-        @include border-open(var(--color-accent));
-      }
-    }
-    @include mobile-medium {
-      ::ng-deep .link {
-        width: 10rem;
-      }
-    }
   }
 }
 
