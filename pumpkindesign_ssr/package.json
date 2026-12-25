@@ -22,7 +22,7 @@
     "@angular/ssr": "^22.3.2",
     "crypto": "^1.0.1",
     "express": "^5.1.0",
-    "pumpkin-library": "https://github.com/LittlePumpkin87/pumpkin-library/releases/download/v0.1.2/pumpkin-library-0.1.2.tgz",
+    "pumpkin-library": "https://github.com/LittlePumpkin87/pumpkin-library/releases/download/v0.1.4/pumpkin-library-0.1.4.tgz",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
